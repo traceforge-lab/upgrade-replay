@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t d">
+<title id="t">UpgradeReplay</title><desc id="d">Replays an upgrade on data created by the previous version and compares the business results.</desc>
+<style>
+  .bg { fill: #ffffff; } .edge { stroke: #e7e7e7; }
+  .ink { fill: #191919; } .ink2 { fill: #5c5c5c; }
+  .accent-fill { fill: #257de0; } .accent { fill: #257de0; }
+  .trace { stroke: #257de0; stroke-opacity: .22; } .node { fill: #257de0; fill-opacity: .35; }
+  .pill { fill: #f4f4f4; stroke: #e2e2e2; } .legacy { fill: #fbb315; }
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; } .edge { stroke: #30363d; }
+    .ink { fill: #f0f0f0; } .ink2 { fill: #a3a3a3; }
+    .accent-fill { fill: #338ced; } .accent { fill: #338ced; }
+    .trace { stroke: #338ced; stroke-opacity: .30; } .node { fill: #338ced; fill-opacity: .45; }
+    .pill { fill: #161b22; stroke: #30363d; }
+  }
+</style>
+<rect class="bg edge" x="1" y="1" width="1278" height="318" rx="18" stroke-width="2"/>
+<rect class="accent-fill" x="1" y="1" width="10" height="318" rx="5"/>
+<polyline class="trace" points="950,64 1060,64 1090,92 1250,92" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="node" cx="950" cy="64" r="6"/>
+<circle class="node" cx="1250" cy="92" r="7"/>
+<polyline class="trace" points="1000,124 1100,124 1130,152 1250,152" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="node" cx="1000" cy="124" r="6"/>
+<circle class="accent-fill" cx="1250" cy="152" r="7"/>
+<polyline class="trace" points="950,184 1030,184 1060,212 1250,212" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="node" cx="950" cy="184" r="6"/>
+<circle class="node" cx="1250" cy="212" r="7"/>
+<polyline class="trace" points="1020,244 1140,244 1170,272 1250,272" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="node" cx="1020" cy="244" r="6"/>
+<circle class="node" cx="1250" cy="272" r="7"/>
+<g transform="translate(56 52) scale(0.786)"><rect class="accent-fill" width="56" height="56" rx="14"/><polyline points="11,37 20,28 28,33 38,19" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="15" r="5" fill="#ffffff"/></g>
+<text x="112" y="82" class="ink2" font-size="17" font-weight="600" letter-spacing="2.5">TRACEFORGE LAB  ·  DATA QUALITY</text>
+<text x="56" y="160" class="ink" font-size="60" font-weight="700" letter-spacing="-1">UpgradeReplay</text>
+<text x="56" y="196" class="ink2" font-size="23">Replays an upgrade on data created by the previous version and</text>
+<text x="56" y="226" class="ink2" font-size="23">compares the business results.</text>
+<rect class="pill" x="56" y="258" width="170" height="32" rx="16" stroke-width="1.5"/><text x="141" y="279" class="ink" font-size="14" font-weight="600" text-anchor="middle">Claude Code plugin</text>
+<rect class="pill" x="235.6" y="258" width="120" height="32" rx="16" stroke-width="1.5"/><text x="296" y="279" class="ink" font-size="14" font-weight="600" text-anchor="middle">Python 3.10+</text>
+<rect class="pill" x="366.0" y="258" width="137" height="32" rx="16" stroke-width="1.5"/><text x="434" y="279" class="ink" font-size="14" font-weight="600" text-anchor="middle">SQL migrations</text>
+</svg>
