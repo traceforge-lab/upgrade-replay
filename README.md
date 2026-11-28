@@ -4,6 +4,33 @@ An upgrade can pass every test on an empty database and still change totals or l
 
 It works with SQLite out of the box and with PostgreSQL through `psql`. The tool has no Python dependencies.
 
+## Results on the example
+
+![Stock of A-100 after the upgrade: 8 before, 8 after version 2.0, 7 after version 2.0-broken](docs/balance.svg)
+
+Both migrations apply cleanly to an empty database, so a schema-only test passes for both. Replaying 10 units received, 3 shipped, and 1 returned exposes the broken one: it drops the return while moving rows to the new table.
+
+| Run | `balance_a100` before | after | Probes failing |
+| --- | --- | --- | --- |
+| 1.0 → 2.0 | 8 | 8 | 0 of 3 |
+| 1.0 → 2.0-broken | 8 | 7 | 3 of 3 |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Scratch database<br/>SQLite file or new PostgreSQL DB] --> B[Old version steps<br/>schema or migrate command]
+    B --> C[Seed: synthetic history]
+    C --> D[(Probes before)]
+    D --> E[New version steps<br/>the real upgrade path]
+    E --> F[(Probes after)]
+    F --> G{Same result?<br/>matches expect?}
+    G -- yes --> H[pass]
+    G -- no --> I[fail + versions, commits,<br/>reproduce command]
+```
+
+Versions come from directories or from git refs checked out in temporary worktrees, so the report names the exact commits tested. The scratch database is dropped at the end unless you pass `--keep`.
+
 ## Install
 
 Use Python 3.10 or newer.
@@ -75,6 +102,6 @@ The command returns 0 when every probe holds, 1 when a probe fails, and 2 when t
 
 ## Contribute
 
-Run `python -m unittest discover -s tests -v`. Set `UPGRADE_REPLAY_TEST_DSN` to a disposable PostgreSQL server to include the PostgreSQL tests. Use `claude plugin validate .` to check the marketplace metadata.
+`python docs/make_charts.py` reruns the example and rebuilds the figure in `docs/`. Run `python -m unittest discover -s tests -v`. Set `UPGRADE_REPLAY_TEST_DSN` to a disposable PostgreSQL server to include the PostgreSQL tests. Use `claude plugin validate .` to check the marketplace metadata.
 
 MIT licensed.
