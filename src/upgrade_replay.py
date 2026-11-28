@@ -330,7 +330,18 @@ def replay(scenario_path, dsn=None, keep=False, argv=None):
             shutil.rmtree(workdir, ignore_errors=True)
 
 
+def utf8_stdout():
+    """JSON output keeps non-ASCII text; make sure a Windows console can print it."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").lower() != "utf-8":
+            try:
+                stream.reconfigure(encoding="utf-8")
+            except (ValueError, OSError):
+                pass
+
+
 def main(argv=None):
+    utf8_stdout()
     parser = argparse.ArgumentParser(
         prog="upgrade-replay",
         description="Build data with the previous version, upgrade it, and compare probes.")
