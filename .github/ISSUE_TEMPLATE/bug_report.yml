@@ -1,0 +1,36 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste real data, credentials or `.env` files.** Reproduce with the fixtures in `examples/` or a minimal synthetic file.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Versions (OS, runtime, Claude Code)
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or error messages
+      render: text
