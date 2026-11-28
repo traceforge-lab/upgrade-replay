@@ -1,0 +1,80 @@
+# UpgradeReplay
+
+An upgrade can pass every test on an empty database and still change totals or lose history on installations with years of data. UpgradeReplay runs the previous version against a synthetic dataset, upgrades the same database with the new version, and compares business results. The report names the versions and commits tested and includes the command that reproduces the run.
+
+It works with SQLite out of the box and with PostgreSQL through `psql`. The tool has no Python dependencies.
+
+## Install
+
+Use Python 3.10 or newer.
+
+```sh
+git clone https://github.com/traceforge-lab/upgrade-replay.git
+cd upgrade-replay
+python -m pip install .
+```
+
+In Claude Code:
+
+```text
+/plugin marketplace add traceforge-lab/upgrade-replay
+/plugin install upgrade-replay@traceforge-upgrade-replay
+/reload-plugins
+```
+
+Run `/upgrade-replay:replay path/to/scenario.json`, or `/upgrade-replay:replay` alone to draft a scenario for the current project.
+
+## Example
+
+The inventory example records 10 units received, 3 shipped and 1 returned, so the balance is 8. Version 2 moves movements into a signed `stock_moves` table.
+
+```sh
+upgrade-replay examples/inventory/inventory.json         # passes: balance stays at 8
+upgrade-replay examples/inventory/inventory-broken.json  # fails: the return is lost, balance becomes 7
+```
+
+```json
+{
+  "name": "balance_a100",
+  "before": [["8"]],
+  "after": [["7"]],
+  "status": "fail",
+  "problems": ["result changed during the upgrade: [[\"8\"]] became [[\"7\"]]"]
+}
+```
+
+## Scenario
+
+```json
+{
+  "name": "inventory-upgrade",
+  "database": {"engine": "postgres", "dsn_env": "UPGRADE_REPLAY_DSN"},
+  "repo": ".",
+  "from": {"label": "1.4", "ref": "v1.4.0", "steps": [{"run": ["npm", "run", "migrate"]}]},
+  "seed": [{"sql_file": "test/upgrade/seed.sql"}],
+  "to": {"label": "2.0", "ref": "HEAD", "steps": [{"run": ["npm", "run", "migrate"]}]},
+  "probes": [
+    {"name": "balance", "sql": "SELECT balance FROM stock_balance WHERE sku = 'A-100'", "expect": 8}
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `database.engine` | `sqlite` (default) or `postgres`. |
+| `database.dsn_env` | Environment variable holding a PostgreSQL maintenance DSN (default `UPGRADE_REPLAY_DSN`). `--dsn` overrides it. A scratch database `upgrade_replay_<id>` is created and dropped; the DSN's own database is not modified. |
+| `repo` | Git repository for `ref` entries, relative to the scenario file. |
+| `from`, `to` | A version: `ref` (checked out in a temporary git worktree) or `dir` (relative to the scenario), optional `label`, and `steps`. |
+| `seed` | Steps run after the old version, in the old version's directory. |
+| steps | `{"sql": "..."}`, `{"sql_file": "path"}`, or `{"run": ["argv", "..."], "cwd": "sub/dir", "env": {}}`. Commands receive `DATABASE_URL` and `UPGRADE_REPLAY_DATABASE` (SQLite path or PostgreSQL database name). |
+| `probes` | Queries run before and after the upgrade. A probe fails when its result changes, when `expect` does not match the old version (the fixture is wrong), or when a `may_change` probe misses its `expect_after`. |
+
+Results are compared as text, row by row, so queries returning several rows need `ORDER BY`. `sql_file` and `sql` steps run through `psql` for PostgreSQL and `sqlite3.executescript` for SQLite.
+
+The command returns 0 when every probe holds, 1 when a probe fails, and 2 when the scenario cannot run. `--keep` leaves the scratch database in place and prints its location.
+
+## Contribute
+
+Run `python -m unittest discover -s tests -v`. Set `UPGRADE_REPLAY_TEST_DSN` to a disposable PostgreSQL server to include the PostgreSQL tests. Use `claude plugin validate .` to check the marketplace metadata.
+
+MIT licensed.

@@ -1,0 +1,24 @@
+{
+  "name": "inventory-upgrade",
+  "database": {"engine": "sqlite"},
+  "from": {"label": "1.0", "dir": "v1", "steps": [{"sql_file": "schema.sql"}]},
+  "seed": [{"sql_file": "../seed.sql"}],
+  "to": {"label": "2.0", "dir": "v2", "steps": [{"sql_file": "migrate.sql"}]},
+  "probes": [
+    {
+      "name": "balance_a100",
+      "description": "Stock of A-100 after 10 in, 3 out, 1 return",
+      "sql": "SELECT balance FROM stock_balance WHERE sku = 'A-100'",
+      "expect": 8
+    },
+    {
+      "name": "balances",
+      "sql": "SELECT sku, balance FROM stock_balance ORDER BY sku"
+    },
+    {
+      "name": "ledger_rows",
+      "sql": "SELECT COUNT(*) FROM ledger",
+      "expect": 6
+    }
+  ]
+}

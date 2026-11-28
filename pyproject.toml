@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traceforge-upgrade-replay"
+version = "0.1.0"
+description = "Replay an upgrade on data created by the previous version and compare business results."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/traceforge-lab/upgrade-replay"
+
+[project.scripts]
+upgrade-replay = "upgrade_replay:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["upgrade_replay"]

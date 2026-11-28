@@ -1,0 +1,13 @@
+{
+  "name": "traceforge-upgrade-replay",
+  "owner": {
+    "name": "TraceForge Lab"
+  },
+  "description": "Replay an upgrade on data created by the previous version and compare business results.",
+  "plugins": [
+    {
+      "name": "upgrade-replay",
+      "source": "./plugins/upgrade-replay"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "upgrade-replay",
+  "version": "0.1.0",
+  "description": "Replay an upgrade on data created by the previous version and compare business results.",
+  "author": {"name": "TraceForge Lab"},
+  "repository": "https://github.com/traceforge-lab/upgrade-replay",
+  "license": "MIT",
+  "keywords": ["migrations", "upgrade", "postgresql", "sqlite", "regression"]
+}
